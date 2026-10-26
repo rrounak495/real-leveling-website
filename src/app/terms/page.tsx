@@ -5,133 +5,134 @@ export const metadata: Metadata = {
   description: "Read the Terms of Service for using REAL LEVELING.",
   alternates: {
     canonical: "https://realleveling.com/terms",
-  }
+  },
 };
 
-export default function TermsOfService() {
+export const revalidate = 3600;
+
+export default async function TermsOfService() {
   return (
     <div className="min-h-screen pt-32 pb-24 bg-[#03030A]">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="prose prose-invert prose-indigo mx-auto prose-headings:font-heading prose-headings:font-bold prose-a:text-primary">
           <h1 className="text-4xl md:text-5xl font-black mb-8 text-white tracking-tight">Terms & Conditions</h1>
           <p className="text-muted-foreground mb-12">
-            Effective Date: September 13, 2026<br />
-            Last Updated: September 13, 2026<br />
-            Version: 1.3
+            Effective Date: October 26, 2026<br />
+            Last Updated: October 26, 2026<br />
+            Version: 2.0
           </p>
           
           <div className="space-y-8 text-white/80 leading-relaxed">
             <p>
-              Welcome to <strong>REAL LEVELING</strong>. These Terms & Conditions ("Terms") govern your access to and use of our mobile application (the "App") and website at https://realleveling.com. The App is independently operated by Rounak Indal Rathod and Sagar Jha, based in CBD Belapur, Maharashtra, India.
+              Welcome to <strong>REAL LEVELING</strong>. These Terms & Conditions (&ldquo;Terms&rdquo;) constitute a legally binding agreement between you and the operators of REAL LEVELING, <strong>Rounak Indal Rathod</strong> and <strong>Sagar Jha</strong>, based in CBD Belapur, Maharashtra, India. By downloading, registering, or using the Services, you agree to these Terms and our Privacy Policy.
             </p>
             <p>
-              By creating an account or using the App, you agree to be bound by these Terms. If you do not agree to these Terms, do not use the App.
+              If you do not agree to these Terms, you must immediately refrain from accessing or using the App and website.
             </p>
 
             <section>
               <h2 className="text-2xl text-white mb-4">1. Eligibility</h2>
               <p>
-                You must be at least 13 years of age to use this App. By using the App, you represent and warrant that you meet this requirement.
+                You must be at least 13 years of age to use REAL LEVELING. If you are under the age of majority in your jurisdiction, you represent and warrant that your parent or legal guardian has reviewed and agreed to these Terms on your behalf.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl text-white mb-4">2. Account Registration & Security</h2>
-              <ul className="list-disc pl-6 mt-4 space-y-2">
-                <li>You must provide accurate information when registering, whether you register directly with an email and password or via "Continue with Google."</li>
-                <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
-                <li>You may not share your account or use another user's account.</li>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>You must provide accurate and complete registration details.</li>
+                <li>You are solely responsible for maintaining the confidentiality of your login credentials.</li>
+                <li>Accounts are personal and strictly non-transferable. You may not share, sell, or transfer your account to another individual.</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-2xl text-white mb-4">3. Fitness & Health Disclaimer</h2>
-              <p><strong>IMPORTANT:</strong> REAL LEVELING includes fitness/workout-related activities.</p>
-              <ul className="list-disc pl-6 mt-4 space-y-2">
-                <li><strong>Not Medical Advice:</strong> REAL LEVELING is not a medical service. The App does not provide medical diagnosis, treatment, or professional medical advice. Fitness and workout information is for general informational, entertainment, and self-improvement purposes only.</li>
-                <li><strong>Assumption of Risk:</strong> Users participate in physical activities at their own discretion and risk. You should consider your own physical condition before performing exercises.</li>
-                <li><strong>Professional Consultation:</strong> You should consult an appropriately qualified healthcare or professional provider when appropriate, especially if you have medical conditions, injuries, pain, or concerns about exercise.</li>
-                <li><strong>Stop if Unwell:</strong> You should immediately stop an activity if you experience pain, dizziness, difficulty breathing, or other concerning symptoms and seek appropriate professional help.</li>
+              <h2 className="text-2xl text-white mb-4">3. Important Fitness & Health Disclaimer</h2>
+              <ul className="list-disc pl-6 space-y-2">
+                <li><strong>Not Medical Advice:</strong> REAL LEVELING is for general fitness, motivation, and entertainment purposes only. The Services do not provide medical advice, diagnosis, or clinical healthcare treatment.</li>
+                <li><strong>Assumption of Risk:</strong> Physical workouts, calisthenics, and fitness challenges carry inherent physical risks. You voluntarily undertake all exercises and activities at your own risk.</li>
+                <li><strong>Doctor Consultation:</strong> Consult a qualified healthcare professional before beginning any new exercise routine, especially if you have pre-existing medical conditions, chronic pain, or injuries.</li>
+                <li><strong>Stop if Unwell:</strong> Immediately cease all physical exertion and seek medical attention if you experience chest pain, dizziness, nausea, or shortness of breath.</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-2xl text-white mb-4">4. App Functionality & Progression</h2>
-              <ul className="list-disc pl-6 mt-4 space-y-2">
-                <li><strong>XP and Levels:</strong> XP, levels, coins, and gems are virtual progression metrics with no real-world monetary value.</li>
-                <li><strong>Avatar Evolution:</strong> Avatar evolution and progression are tied to your engagement with the App.</li>
-                <li><strong>Missions & Streaks:</strong> We reserve the right to alter mission difficulties, XP payouts, and streak logic at any time to balance the App's ecosystem.</li>
-                <li><strong>Boss Battles & Leaderboards:</strong> Exploiting bugs, automating gameplay, or providing false self-reported data to gain an unfair advantage in social or competitive features is strictly prohibited.</li>
+              <h2 className="text-2xl text-white mb-4">4. AI Coach Guidance & Generative AI Limitations</h2>
+              <ul className="list-disc pl-6 space-y-2">
+                <li><strong>Automated Machine Learning:</strong> The AI Coach is powered by automated generative language models via <strong>Google Gemini Flash Lite (<code>gemini-3.5-flash-lite</code>)</strong>.</li>
+                <li><strong>Informational & Motivational Only:</strong> Guidance provided by the AI Coach is strictly for general motivation, fitness habits, and workout concepts.</li>
+                <li><strong>Potential for Errors:</strong> Generative models may occasionally generate inaccurate statements. The AI Coach is not a physician, registered dietitian, or certified personal trainer. Always apply common sense and do not rely on AI output for critical health decisions.</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-2xl text-white mb-4">5. User-Generated Content & Social Features</h2>
-              <p>When you interact with the social feed, reactions, or leaderboards:</p>
-              <ul className="list-disc pl-6 mt-4 space-y-2">
-                <li>You may not post offensive, abusive, illegal, or highly objectionable content.</li>
-                <li>You grant us a non-exclusive license to display your public profile (username, avatar, level) and feed posts to other users within the App.</li>
-                <li>We reserve the right to moderate, remove content, or ban accounts that violate these guidelines without prior notice.</li>
+              <h2 className="text-2xl text-white mb-4">5. Virtual Economy & Currencies</h2>
+              <ul className="list-disc pl-6 space-y-2">
+                <li><strong>In-Game Virtual Currencies:</strong> In-game Gold Coins and Diamonds/Gems, alongside Hunter XP, levels, and items, are purely virtual gameplay metrics with <strong>ZERO real-world monetary value</strong>.</li>
+                <li><strong>Non-Monetary & Non-Refundable:</strong> Virtual currencies cannot be redeemed, exchanged, or refunded for real currency, tangible goods, or services, and cannot be traded outside the App.</li>
+                <li><strong>No Real-Money Purchases:</strong> All virtual goods and currencies are earned purely through in-game missions and achievements in the current release.</li>
+                <li><strong>Right to Balance:</strong> We reserve the right to modify currency payout formulas, mission rewards, and item pricing to maintain gameplay balance.</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-2xl text-white mb-4">6. Prohibited Conduct</h2>
-              <p>You agree NOT to:</p>
-              <ul className="list-disc pl-6 mt-4 space-y-2">
-                <li>Reverse engineer, decompile, or attempt to extract the source code of the App.</li>
-                <li>Interfere with or disrupt the backend infrastructure.</li>
-                <li>Submit fraudulent support tickets or abuse the reporting system.</li>
-                <li>Harass, threaten, or impersonate other users.</li>
+              <h2 className="text-2xl text-white mb-4">6. Device Sensor Tracking & Fair Play</h2>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>With user permission, the App reads internal pedometer hardware to calculate daily steps and active minutes for RPG progression.</li>
+                <li>Cheating, botting, automating physical steps, emulating hardware sensors, or submitting fraudulent telemetry to manipulate leaderboards or challenges is strictly prohibited and constitutes grounds for stat reset or account termination.</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-2xl text-white mb-4">7. Account Suspension and Termination</h2>
+              <h2 className="text-2xl text-white mb-4">7. User-Generated Content & Code of Conduct</h2>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>You grant us a non-exclusive, worldwide, royalty-free license to display your public profile and social feed posts within the App.</li>
+                <li>Harassment, bullying, hate speech, explicit sexual content, violence, and intellectual property infringement are strictly prohibited.</li>
+                <li>Users can report and block other accounts. We reserve the right to moderate content, remove posts, and ban offending accounts without prior notice.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-2xl text-white mb-4">8. Intellectual Property</h2>
               <p>
-                We reserve the right to suspend or terminate your account at any time, for any reason, including violation of these Terms. You may terminate these Terms by deleting your account through the App settings or by requesting deletion at <strong>reallevling@gmail.com</strong>. Certain information may be retained where legally required.
+                All trademarks, logos, Hunter ranking designs, RPG progression systems, artwork, graphics, and software belong exclusively to Rounak Indal Rathod and Sagar Jha. All rights reserved.
               </p>
             </section>
 
             <section>
-              <h2 className="text-2xl text-white mb-4">8. Subscriptions, Payments & Advertising</h2>
-              <ul className="list-disc pl-6 mt-4 space-y-2">
-                <li><strong>Subscriptions:</strong> While the App's architecture may support premium features in the future, subscriptions are not currently implemented and are not available for purchase.</li>
-                <li><strong>Advertising:</strong> The App currently does not serve any third-party advertisements.</li>
+              <h2 className="text-2xl text-white mb-4">9. Account Suspension & Deletion</h2>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>Users may delete their account at any time via <strong>Profile &rarr; Settings &rarr; Danger Zone &rarr; Delete Account</strong> (type DELETE to confirm).</li>
+                <li><strong>Permanent Forfeiture:</strong> Account deletion is permanent and irreversible. All Hunter XP, levels, Gold Coins, Diamonds, unlocked titles, and inventory items are permanently destroyed upon deletion.</li>
+                <li>We reserve the right to suspend or terminate accounts that violate these Terms or engage in security abuses.</li>
               </ul>
-              <p className="mt-4">
-                When subscription features and payments are officially launched, these Terms will be updated to govern billing, renewals, and refunds.
-              </p>
             </section>
 
             <section>
-              <h2 className="text-2xl text-white mb-4">9. Disclaimer of Warranties & Limitation of Liability</h2>
-              <p>
-                The App is provided on an "as is" and "as available" basis. To the fullest extent permitted by applicable law, the operators of REAL LEVELING disclaim all warranties and shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your use or inability to use the App.
-              </p>
+              <h2 className="text-2xl text-white mb-4">10. Disclaimer of Warranties & Limitation of Liability</h2>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>The Services are provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without warranties of any kind.</li>
+                <li>To the fullest extent permitted by applicable Indian law, the operators of REAL LEVELING disclaim all liability for indirect, incidental, special, or consequential damages.</li>
+                <li>Nothing in these Terms excludes non-waivable statutory consumer protections under the Consumer Protection Act, 2019 of India.</li>
+              </ul>
             </section>
 
             <section>
-              <h2 className="text-2xl text-white mb-4">10. Governing Law & Jurisdiction</h2>
+              <h2 className="text-2xl text-white mb-4">11. Governing Law & Dispute Resolution</h2>
               <p>
-                These Terms shall be governed by and construed in accordance with the laws of India, without regard to its conflict of law principles. Any legal action or proceeding related to the App shall be brought exclusively in the competent courts located in Maharashtra, India.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl text-white mb-4">11. Changes to Terms</h2>
-              <p>
-                We may modify these Terms at any time. We will notify you of significant changes via the App or email. Continued use of the App constitutes acceptance of the modified Terms.
+                These Terms are governed by and construed in accordance with the laws of India. Any dispute arising out of or in connection with the Services shall be subject to the exclusive jurisdiction of the competent civil courts located in Navi Mumbai / Thane / Mumbai, Maharashtra, India.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl text-white mb-4">12. Contact Information</h2>
-              <p>If you have any questions about these Terms, please contact us:</p>
+              <p>For inquiries regarding these Terms & Conditions:</p>
               <p className="mt-4">
+                <strong>Founders:</strong> Rounak Indal Rathod &amp; Sagar Jha<br />
                 <strong>General Support:</strong> reallevling@gmail.com<br />
-                <strong>Legal Inquiries:</strong> rrounak495@gmail.com<br />
-                <strong>Official Website:</strong> https://realleveling.com
+                <strong>Legal &amp; Grievance:</strong> rrounak495@gmail.com<br />
+                <strong>Official Website:</strong> <a href="https://realleveling.com" className="text-indigo-400 hover:underline">https://realleveling.com</a><br />
+                <strong>Operating Location:</strong> CBD Belapur, Navi Mumbai, Maharashtra, India
               </p>
             </section>
           </div>
