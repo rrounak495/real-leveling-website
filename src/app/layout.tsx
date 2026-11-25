@@ -17,11 +17,12 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "REAL LEVELING | Self Improvement App",
-  description: "Turn your real life into a game. Build habits. Earn XP. Improve fitness, productivity and discipline.",
+  title: "REAL LEVELING | Gamified Self-Improvement App",
+  description: "Turn your real life into a game. Build unbreakable habits, complete fitness missions, earn XP, and level up your character. Available on Android.",
+  keywords: ["real leveling", "gamified fitness", "self improvement app", "RPG habits", "XP system", "fitness game", "habit tracker", "level up"],
   openGraph: {
-    title: "REAL LEVELING | Self Improvement App",
-    description: "Turn your real life into a game. Build habits. Earn XP. Improve fitness, productivity and discipline.",
+    title: "REAL LEVELING | Gamified Self-Improvement App",
+    description: "Turn your real life into a game. Build unbreakable habits, complete fitness missions, earn XP, and level up your character.",
     url: "https://realleveling.com",
     siteName: "REAL LEVELING",
     images: [
@@ -36,9 +37,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "REAL LEVELING | Self Improvement App",
-    description: "Turn your real life into a game. Build habits. Earn XP. Improve fitness, productivity and discipline.",
+    title: "REAL LEVELING | Gamified Self-Improvement App",
+    description: "Turn your real life into a game. Build unbreakable habits, complete fitness missions, earn XP, and level up your character.",
     images: ["https://realleveling.com/logo.png"],
+  },
+  alternates: {
+    canonical: "https://realleveling.com",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -52,7 +60,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${outfit.variable} dark antialiased`}
     >
-      <body className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-indigo-500/30">
+      <body className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-emerald-500/30">
         <SmoothScrollProvider>
           <Header />
           <div className="flex-1 flex flex-col">

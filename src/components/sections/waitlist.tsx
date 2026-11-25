@@ -71,7 +71,7 @@ export function Waitlist() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Level Up?</span></h2>
+          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-400">Level Up?</span></h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Join the waitlist to get early access to the private beta. Spots are limited, and early members get exclusive founder rewards.
           </p>

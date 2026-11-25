@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /delete-account
+Disallow: /api/
 
 Sitemap: https://realleveling.com/sitemap.xml

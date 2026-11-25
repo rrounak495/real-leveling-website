@@ -27,16 +27,17 @@ export function Footer() {
             <span className="font-heading font-bold text-lg tracking-tight text-white">REAL LEVELING</span>
           </Link>
           <p className="text-sm text-muted-foreground max-w-sm">
-            The world&apos;s first AI-powered fitness RPG. Level up in real life, build unbreakable habits, and become the main character of your own story.
+            A gamified self-improvement platform. Build fitness habits, complete daily missions, earn XP, and level up in real life.
           </p>
         </div>
         
         <div>
           <h4 className="font-bold text-white mb-4">System</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link href="#how-it-works" className="hover:text-primary transition-colors">How It Works</Link></li>
-            <li><Link href="#avatar" className="hover:text-primary transition-colors">Avatars</Link></li>
-            <li><Link href="#demo" className="hover:text-primary transition-colors">Interactive Demo</Link></li>
+            <li><Link href="/#how-it-works" className="hover:text-primary transition-colors">How It Works</Link></li>
+            <li><Link href="/#features" className="hover:text-primary transition-colors">Features</Link></li>
+            <li><Link href="/about" className="hover:text-primary transition-colors">About</Link></li>
+            <li><Link href="/support" className="hover:text-primary transition-colors">Support</Link></li>
           </ul>
         </div>
         
@@ -69,8 +70,8 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href="mailto:hello@realleveling.com" className="flex items-center gap-2 hover:text-primary transition-colors">
-                <Mail className="w-4 h-4" /> Email Us
+              <a href="mailto:reallevling@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors">
+                <Mail className="w-4 h-4" /> reallevling@gmail.com
               </a>
             </li>
           </ul>
