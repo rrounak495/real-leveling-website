@@ -191,7 +191,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 pr-0 sm:pr-16 md:pr-0">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 pr-16 md:pr-20">
         <p>&copy; 2026 Real Leveling Labs. All Rights Reserved.</p>
         <div className="flex flex-wrap justify-center gap-5">
           <Link href="/privacy-policy" className="hover:text-white transition-colors">
