@@ -7,9 +7,10 @@ import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail, CheckCircle2 } from "lucide-react";
+import { Mail, CheckCircle2, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { cn } from "@/lib/utils";
+import { PRIVACY_EMAIL, SUPPORT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -23,27 +24,31 @@ type ContactFormData = z.infer<typeof contactSchema>;
 export default function ContactPage() {
   const [showToast, setShowToast] = useState(false);
 
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<ContactFormData>({
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
 
   const onSubmit = async (data: ContactFormData) => {
-    // Simulate network delay for frontend validation
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    console.log("Form data (frontend only):", data);
-    
-    // Show success toast
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    void data;
     setShowToast(true);
     reset();
-    
-    // Hide toast after 3 seconds
+
     setTimeout(() => {
       setShowToast(false);
-    }, 3000);
+    }, 3500);
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-[#03030A] relative">
+    <div className="min-h-screen pt-32 pb-24 bg-[#02040A] relative overflow-hidden">
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[150px]" />
+      </div>
 
       {/* Toast Notification */}
       <AnimatePresence>
@@ -52,123 +57,169 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className="fixed bottom-6 right-6 z-50 bg-primary/20 border border-primary/50 text-white px-6 py-4 rounded-xl shadow-[0_0_30px_rgba(var(--primary),0.3)] backdrop-blur-md flex items-center gap-3"
+            className="fixed bottom-6 right-6 z-50 bg-[#071024] border border-cyan-400/50 text-white px-6 py-4 rounded-xl shadow-[0_0_30px_rgba(37,99,235,0.35)] backdrop-blur-md flex items-center gap-3"
           >
-            <CheckCircle2 className="w-5 h-5 text-primary" />
-            <span className="font-medium">Message submitted successfully.</span>
+            <CheckCircle2 className="w-5 h-5 text-cyan-400" />
+            <span className="font-medium">
+              Message received. You can also email {SUPPORT_EMAIL} directly.
+            </span>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <div className="container mx-auto px-4 max-w-xl relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 max-w-2xl relative z-10">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 border border-primary/20 mb-6 shadow-[0_0_30px_rgba(var(--primary),0.2)]">
-            <Mail className="w-8 h-8 text-primary" />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-600/15 border border-cyan-400/30 mb-6 shadow-[0_0_30px_rgba(37,99,235,0.2)]">
+            <Mail className="w-8 h-8 text-cyan-300" />
           </div>
           <h1 className="text-4xl md:text-5xl font-black font-heading mb-4 text-white tracking-tight">
-            Contact Support
+            Contact Real Leveling Labs
           </h1>
-          <p className="text-lg text-muted-foreground mb-6">
-            Have questions about your hunter journey? Need technical assistance? Reach out to our guild masters.
+          <p className="text-lg text-slate-300 mb-6">
+            Reach our support and developer team for LevoRun, REAL LEVELING,
+            privacy inquiries, or partnerships.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 mb-6">
-            <motion.div 
-              whileHover={{ scale: 1.02 }}
-              className="flex flex-col items-center justify-center p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg transition-colors hover:bg-white/[0.08]"
-            >
-              <div className="text-2xl mb-3">📧</div>
-              <span className="text-xs text-white/60 font-semibold mb-1 uppercase tracking-widest">Email</span>
-              <a href="mailto:reallevling@gmail.com" className="text-primary font-bold hover:underline text-base sm:text-lg">
-                reallevling@gmail.com
-              </a>
-            </motion.div>
 
-            <motion.div 
-              whileHover={{ scale: 1.02 }}
-              className="flex flex-col items-center justify-center p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg transition-colors hover:bg-white/[0.08]"
-            >
-              <div className="text-2xl mb-3">📱</div>
-              <span className="text-xs text-white/60 font-semibold mb-1 uppercase tracking-widest">Phone / WhatsApp</span>
-              <div className="flex items-center gap-3">
-                <a href="tel:+919309775855" className="text-primary font-bold hover:underline text-base sm:text-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 mb-6">
+            <div className="flex flex-col items-center justify-center p-6 rounded-2xl border border-white/10 bg-[#071024]/85 hover:border-cyan-400/40 transition-colors">
+              <Mail className="w-7 h-7 text-cyan-300 mb-3" />
+              <span className="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-widest">
+                Support Email
+              </span>
+              <a
+                href={`mailto:${SUPPORT_EMAIL}`}
+                className="text-cyan-300 font-bold hover:text-white hover:underline text-base"
+              >
+                {SUPPORT_EMAIL}
+              </a>
+              <span className="text-xs text-slate-400 mt-3 mb-0.5 uppercase tracking-widest">
+                Developer / Privacy
+              </span>
+              <a
+                href={`mailto:${PRIVACY_EMAIL}`}
+                className="text-blue-400 font-semibold hover:text-cyan-300 hover:underline text-sm"
+              >
+                {PRIVACY_EMAIL}
+              </a>
+            </div>
+
+            <div className="flex flex-col items-center justify-center p-6 rounded-2xl border border-white/10 bg-[#071024]/85 hover:border-cyan-400/40 transition-colors">
+              <Phone className="w-7 h-7 text-cyan-300 mb-3" />
+              <span className="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-widest">
+                Phone / WhatsApp
+              </span>
+              <div className="flex items-center gap-3 mt-1">
+                <a
+                  href="tel:+919309775855"
+                  className="text-cyan-300 font-bold hover:text-white hover:underline text-base"
+                >
                   +91 9309775855
                 </a>
-                <a 
-                  href="https://wa.me/919309775855" 
-                  target="_blank" 
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1.5 bg-green-500/20 text-green-400 rounded-full hover:bg-green-500/40 hover:scale-110 transition-all cursor-pointer shadow-[0_0_10px_rgba(34,197,94,0.2)]"
+                  className="p-2 bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 rounded-full hover:bg-cyan-500/30 transition-all cursor-pointer"
                   aria-label="Chat on WhatsApp"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                 </a>
               </div>
-            </motion.div>
+              <p className="text-xs text-slate-400 mt-3">
+                CBD Belapur, Maharashtra, India
+              </p>
+            </div>
           </div>
-          
-          <p className="mb-8 text-sm text-muted-foreground text-balance mx-auto">
-            We're happy to answer your questions about REAL LEVELING, partnerships, or early access.
-          </p>
         </div>
 
-        <div className="bg-white/5 border border-white/10 p-8 rounded-3xl shadow-2xl backdrop-blur-sm">
+        <div className="bg-[#071024]/85 border border-cyan-400/20 p-6 sm:p-8 rounded-3xl shadow-2xl backdrop-blur-sm">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">Your Name</label>
-                <Input 
-                  placeholder="Sung Jin-woo" 
+                <label className="text-sm font-medium text-slate-200">
+                  Your Name
+                </label>
+                <Input
+                  placeholder="Enter your name"
                   {...register("name")}
-                  className={cn(errors.name && "border-red-500/50 focus-visible:ring-red-500/50")}
+                  className={cn(
+                    "bg-[#02040A] border-white/15 text-white",
+                    errors.name && "border-red-500/60"
+                  )}
                 />
-                {errors.name && <p className="text-xs text-red-400 mt-1">{errors.name.message}</p>}
+                {errors.name && (
+                  <p className="text-xs text-red-400 mt-1">
+                    {errors.name.message}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">Email Address</label>
-                <Input 
-                  type="email" 
-                  placeholder="hunter@shadows.com" 
+                <label className="text-sm font-medium text-slate-200">
+                  Email Address
+                </label>
+                <Input
+                  type="email"
+                  placeholder="you@example.com"
                   {...register("email")}
-                  className={cn(errors.email && "border-red-500/50 focus-visible:ring-red-500/50")}
+                  className={cn(
+                    "bg-[#02040A] border-white/15 text-white",
+                    errors.email && "border-red-500/60"
+                  )}
                 />
-                {errors.email && <p className="text-xs text-red-400 mt-1">{errors.email.message}</p>}
+                {errors.email && (
+                  <p className="text-xs text-red-400 mt-1">
+                    {errors.email.message}
+                  </p>
+                )}
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-white/80">Subject</label>
-              <Input 
-                placeholder="Quest Issue / Bug Report" 
+              <label className="text-sm font-medium text-slate-200">
+                Subject
+              </label>
+              <Input
+                placeholder="LevoRun / Support / Inquiry"
                 {...register("subject")}
-                className={cn(errors.subject && "border-red-500/50 focus-visible:ring-red-500/50")}
+                className={cn(
+                  "bg-[#02040A] border-white/15 text-white",
+                  errors.subject && "border-red-500/60"
+                )}
               />
-              {errors.subject && <p className="text-xs text-red-400 mt-1">{errors.subject.message}</p>}
+              {errors.subject && (
+                <p className="text-xs text-red-400 mt-1">
+                  {errors.subject.message}
+                </p>
+              )}
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-white/80">Message</label>
-              <textarea 
-                placeholder="Describe your issue in detail..." 
+              <label className="text-sm font-medium text-slate-200">
+                Message
+              </label>
+              <textarea
+                placeholder="Describe how we can help..."
                 {...register("message")}
                 rows={5}
                 className={cn(
-                  "flex w-full rounded-md border border-input bg-background/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors duration-200 resize-none",
-                  errors.message && "border-red-500/50 focus-visible:ring-red-500/50"
+                  "flex w-full rounded-md border border-white/15 bg-[#02040A] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-colors duration-200 resize-none",
+                  errors.message && "border-red-500/60"
                 )}
               />
-              {errors.message && <p className="text-xs text-red-400 mt-1">{errors.message.message}</p>}
+              {errors.message && (
+                <p className="text-xs text-red-400 mt-1">
+                  {errors.message.message}
+                </p>
+              )}
             </div>
 
-            <Button 
-              type="submit" 
-              disabled={isSubmitting} 
-              className="w-full h-12 text-base font-semibold group relative overflow-hidden"
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white border-0 shadow-[0_0_24px_rgba(37,99,235,0.4)]"
             >
-              <span className="relative z-10">
-                {isSubmitting ? "Transmitting..." : "Send Message"}
-              </span>
-              <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] pointer-events-none" />
+              {isSubmitting ? "Sending..." : "Send Message"}
             </Button>
           </form>
         </div>

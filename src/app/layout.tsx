@@ -17,19 +17,36 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "REAL LEVELING | Gamified Self-Improvement App",
-  description: "Turn your real life into a game. Build unbreakable habits, complete fitness missions, earn XP, and level up your character. Available on Android.",
-  keywords: ["real leveling", "gamified fitness", "self improvement app", "RPG habits", "XP system", "fitness game", "habit tracker", "level up"],
+  metadataBase: new URL("https://realleveling.com"),
+  title: {
+    default: "Real Leveling Labs | Building Technology That Moves You Forward",
+    template: "%s | Real Leveling Labs",
+  },
+  description:
+    "Real Leveling Labs builds innovative digital products for everyday fitness, productivity, and personal progress — featuring LevoRun on Google Play.",
+  keywords: [
+    "Real Leveling Labs",
+    "REAL LEVELING",
+    "LevoRun",
+    "step tracker",
+    "running app",
+    "task reminder app",
+    "fitness progression",
+    "gamified self-improvement",
+    "Android fitness app",
+  ],
   openGraph: {
-    title: "REAL LEVELING | Gamified Self-Improvement App",
-    description: "Turn your real life into a game. Build unbreakable habits, complete fitness missions, earn XP, and level up your character.",
+    title: "Real Leveling Labs | Building Technology That Moves You Forward",
+    description:
+      "Real Leveling Labs builds innovative digital products for everyday fitness, productivity, and personal progress — featuring LevoRun on Google Play.",
     url: "https://realleveling.com",
-    siteName: "REAL LEVELING",
+    siteName: "Real Leveling Labs",
     images: [
       {
         url: "https://realleveling.com/logo.png",
-        width: 1200,
-        height: 630,
+        width: 1024,
+        height: 1024,
+        alt: "Real Leveling Labs Official Logo",
       },
     ],
     locale: "en_US",
@@ -37,8 +54,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "REAL LEVELING | Gamified Self-Improvement App",
-    description: "Turn your real life into a game. Build unbreakable habits, complete fitness missions, earn XP, and level up your character.",
+    title: "Real Leveling Labs | Building Technology That Moves You Forward",
+    description:
+      "Real Leveling Labs builds innovative digital products for everyday fitness, productivity, and personal progress — featuring LevoRun on Google Play.",
     images: ["https://realleveling.com/logo.png"],
   },
   alternates: {
@@ -60,7 +78,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${outfit.variable} dark antialiased`}
     >
-      <body className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-emerald-500/30">
+      <body className="min-h-screen bg-[#02040A] text-white flex flex-col font-sans selection:bg-cyan-500/30 selection:text-white">
         <SmoothScrollProvider>
           <Header />
           <div className="flex-1 flex flex-col">

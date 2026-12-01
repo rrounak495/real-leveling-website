@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function DeleteAccountPage() {
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-[#03030A]">
+    <div className="min-h-screen pt-32 pb-24 bg-[#02040A]">
       <div className="container mx-auto px-4 max-w-4xl">
-        <div className="prose prose-invert prose-indigo mx-auto prose-headings:font-heading prose-headings:font-bold prose-a:text-primary">
+        <div className="prose prose-invert mx-auto prose-headings:font-heading prose-headings:font-bold prose-a:text-cyan-400">
           <h1 className="text-4xl md:text-5xl font-black mb-8 text-white tracking-tight">Account Deletion</h1>
           <p className="text-muted-foreground mb-12">
             Effective Date: September 13, 2026<br />

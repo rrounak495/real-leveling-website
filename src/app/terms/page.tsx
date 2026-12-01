@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "REAL LEVELING Terms of Service",
-  description: "Read the Terms of Service for using REAL LEVELING.",
+  title: "Terms & Conditions",
+  description: "Read the Terms & Conditions for Real Leveling Labs applications including LevoRun and REAL LEVELING.",
   alternates: {
     canonical: "https://realleveling.com/terms",
   },
@@ -12,9 +12,9 @@ export const revalidate = 3600;
 
 export default async function TermsOfService() {
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-[#03030A]">
+    <div className="min-h-screen pt-32 pb-24 bg-[#02040A]">
       <div className="container mx-auto px-4 max-w-4xl">
-        <div className="prose prose-invert prose-indigo mx-auto prose-headings:font-heading prose-headings:font-bold prose-a:text-primary">
+        <div className="prose prose-invert mx-auto prose-headings:font-heading prose-headings:font-bold prose-a:text-cyan-400">
           <h1 className="text-4xl md:text-5xl font-black mb-8 text-white tracking-tight">Terms & Conditions</h1>
           <p className="text-muted-foreground mb-12">
             Effective Date: October 26, 2026<br />

@@ -1,121 +1,161 @@
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa6";
+import Link from "next/link";
+import { Mail, ShieldCheck } from "lucide-react";
+import { FaWhatsapp, FaGooglePlay } from "react-icons/fa6";
+import { PLAY_STORE_URL, SUPPORT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Support | REAL LEVELING",
-  description: "Get help with REAL LEVELING. Find answers to common questions or contact our support team directly.",
+  title: "Support & Help",
+  description:
+    "Get help with LevoRun and REAL LEVELING from Real Leveling Labs. View FAQs, account deletion steps, and verified support contact channels.",
   alternates: { canonical: "https://realleveling.com/support" },
 };
 
 const faqs = [
   {
-    q: "How do I join the closed testing on Google Play?",
-    a: "Join our waitlist at realleveling.com and we will notify you with a direct Google Play testing invite link when new slots open.",
+    q: "Where can I download LevoRun?",
+    a: "LevoRun is live on Google Play for Android devices. You can download it directly from our official Play Store listing at play.google.com/store/apps/details?id=com.realleveling.app. iOS availability is coming soon on the App Store.",
   },
   {
-    q: "How do I delete my account?",
-    a: "You can permanently delete your account from inside the app by going to Settings → Delete Account. This action is irreversible and removes all your data immediately. You can also request deletion by emailing reallevling@gmail.com.",
+    q: "How does the Task Reminder System in LevoRun work?",
+    a: "Create a task inside LevoRun, select your target calendar date, choose notification or alarm reminder preferences, and receive timely alerts so you never forget important activities.",
   },
   {
-    q: "What fitness data does the app collect?",
-    a: "All fitness and workout data in REAL LEVELING is self-reported by you within the app. We do not connect to Google Fit, Apple Health, or any external health sensor. See our Privacy Policy for the full details.",
+    q: "How do I join REAL LEVELING closed testing on Google Play?",
+    a: "Submit your details in the Early Access waitlist form on our homepage, and we will reach out when testing slots are available.",
   },
   {
-    q: "Is REAL LEVELING free?",
-    a: "The app is currently free to use during the closed testing phase. In-app currency (coins, gems) is earned through gameplay activity and is not currently purchasable with real money.",
+    q: "How do I delete my account or app data?",
+    a: "For REAL LEVELING accounts, go to Settings → Delete Account inside the app for instant deletion, or email reallevling@gmail.com from your registered email. Visit realleveling.com/delete-account for complete instructions.",
   },
   {
-    q: "I found a bug. How do I report it?",
-    a: "Email us at reallevling@gmail.com with a description of the issue, your device model, OS version, and steps to reproduce it. Screenshots are very helpful.",
+    q: "How do I report a bug or request help?",
+    a: "Email reallevling@gmail.com with a brief description of the issue, your device model, Android version, and screenshots if available.",
   },
   {
-    q: "Can I appeal a ban or account suspension?",
-    a: "Yes. Email reallevling@gmail.com with your username and the reason you believe the action was made in error. We review all appeals.",
-  },
-  {
-    q: "Is the app available on iOS?",
-    a: "REAL LEVELING is currently Android-only. iOS availability is not confirmed at this time.",
-  },
-  {
-    q: "How is XP calculated?",
-    a: "XP is awarded for completing daily missions. The XP value of each mission reflects its difficulty and category. Streaks and boss battle contributions may award bonus XP.",
+    q: "Where can I review your Privacy Policy and Terms?",
+    a: "Our public Privacy Policy is always available without login at realleveling.com/privacy-policy and our Terms of Service at realleveling.com/terms.",
   },
 ];
 
 export default function SupportPage() {
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-[#03030A]">
-      {/* Background gradient */}
+    <div className="min-h-screen pt-32 pb-24 bg-[#02040A] relative overflow-hidden">
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-1/3 left-1/3 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px]" />
+        <div className="absolute top-1/3 left-1/3 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[150px]" />
       </div>
 
-      <div className="container relative z-10 mx-auto px-4 max-w-3xl">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-3xl">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 border border-primary/20 mb-6 shadow-[0_0_30px_rgba(34,197,94,0.15)]">
-            <span className="text-2xl">🛡️</span>
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-600/15 border border-cyan-400/30 mb-6 shadow-[0_0_30px_rgba(37,99,235,0.2)]">
+            <ShieldCheck className="w-8 h-8 text-cyan-300" />
           </div>
           <h1 className="text-4xl md:text-5xl font-black font-heading tracking-tight text-white mb-4">
-            Support
+            Support &amp; Help
           </h1>
-          <p className="text-lg text-muted-foreground">
-            We&apos;re here to help. Find answers below or reach us directly.
+          <p className="text-lg text-slate-300">
+            Official support channels for LevoRun and REAL LEVELING by Real
+            Leveling Labs.
           </p>
         </div>
 
         {/* Contact Methods */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
-          <div className="flex flex-col items-center justify-center p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/[0.08] transition-colors">
-            <div className="mb-3">
-              <Mail className="w-8 h-8 text-primary" />
-            </div>
-            <span className="text-xs text-white/60 font-semibold mb-1 uppercase tracking-widest">Support Email</span>
-            <a href="mailto:reallevling@gmail.com" className="text-primary font-bold hover:underline text-base">
-              reallevling@gmail.com
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+          <div className="flex flex-col items-center justify-center p-6 rounded-2xl border border-white/10 bg-[#071024]/85 hover:border-cyan-400/40 transition-colors">
+            <Mail className="w-8 h-8 text-cyan-300 mb-3" />
+            <span className="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-widest">
+              Support Email
+            </span>
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="text-cyan-300 font-bold hover:text-white hover:underline text-base"
+            >
+              {SUPPORT_EMAIL}
             </a>
           </div>
 
-          <div className="flex flex-col items-center justify-center p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/[0.08] transition-colors">
-            <div className="mb-3">
-              <FaWhatsapp className="w-8 h-8 text-green-400" />
-            </div>
-            <span className="text-xs text-white/60 font-semibold mb-1 uppercase tracking-widest">WhatsApp</span>
+          <div className="flex flex-col items-center justify-center p-6 rounded-2xl border border-white/10 bg-[#071024]/85 hover:border-cyan-400/40 transition-colors">
+            <FaWhatsapp className="w-8 h-8 text-cyan-300 mb-3" />
+            <span className="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-widest">
+              WhatsApp Support
+            </span>
             <a
-              href="https://wa.me/919309775855?text=Hi%20REAL%20LEVELING%20Team!%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more%20about%20the%20app."
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-400 font-bold hover:underline text-base"
+              className="text-cyan-300 font-bold hover:text-white hover:underline text-base"
             >
               +91 9309775855
             </a>
           </div>
         </div>
 
+        {/* LevoRun Play Store card */}
+        <div className="mb-8 p-6 rounded-2xl border border-cyan-400/30 bg-blue-600/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="font-bold text-white font-heading text-lg">
+              Looking for LevoRun on Android?
+            </h2>
+            <p className="text-sm text-slate-300 mt-1">
+              Download the latest version directly from Google Play Store.
+            </p>
+          </div>
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-bold shrink-0"
+          >
+            <FaGooglePlay className="w-4 h-4" />
+            Google Play
+          </a>
+        </div>
+
         {/* Account Deletion Notice */}
-        <div className="mb-12 p-6 rounded-2xl border border-amber-500/20 bg-amber-500/5">
-          <h2 className="font-bold text-amber-400 mb-2 font-heading">Account Deletion</h2>
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            To permanently delete your account and all associated data, go to <strong className="text-white">Settings → Delete Account</strong> inside the app. 
-            Alternatively, email <a href="mailto:reallevling@gmail.com" className="text-amber-400 hover:underline">reallevling@gmail.com</a> with your username and the subject line &quot;Account Deletion Request&quot;.
+        <div className="mb-12 p-6 rounded-2xl border border-cyan-400/20 bg-[#071024]/80">
+          <h2 className="font-bold text-cyan-300 mb-2 font-heading">
+            Account &amp; Data Deletion
+          </h2>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Inside REAL LEVELING, go to{" "}
+            <strong className="text-white">Settings → Delete Account</strong>.
+            You can also view full deletion instructions on our{" "}
+            <Link
+              href="/delete-account"
+              className="text-cyan-300 hover:underline font-medium"
+            >
+              Account Deletion page
+            </Link>{" "}
+            or email{" "}
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="text-cyan-300 hover:underline"
+            >
+              {SUPPORT_EMAIL}
+            </a>
+            .
           </p>
         </div>
 
         {/* FAQ */}
         <div>
-          <h2 className="text-2xl font-bold text-white font-heading mb-8">Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-bold text-white font-heading mb-6">
+            Frequently Asked Questions
+          </h2>
           <div className="space-y-4">
             {faqs.map((item) => (
               <details
                 key={item.q}
-                className="group border border-white/10 rounded-xl bg-white/[0.03] overflow-hidden"
+                className="group border border-white/10 rounded-xl bg-[#071024]/70 overflow-hidden"
               >
                 <summary className="flex items-center justify-between p-5 cursor-pointer text-white font-medium hover:bg-white/5 transition-colors list-none">
                   <span>{item.q}</span>
-                  <span className="ml-4 text-primary transition-transform group-open:rotate-45 shrink-0">+</span>
+                  <span className="ml-4 text-cyan-300 transition-transform group-open:rotate-45 shrink-0">
+                    +
+                  </span>
                 </summary>
-                <div className="px-5 pb-5 text-muted-foreground text-sm leading-relaxed">
+                <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed">
                   {item.a}
                 </div>
               </details>
@@ -123,18 +163,20 @@ export default function SupportPage() {
           </div>
         </div>
 
-        {/* Still need help */}
-        <div className="mt-16 text-center p-8 rounded-2xl bg-white/[0.03] border border-white/10">
-          <p className="text-white font-semibold mb-2">Still need help?</p>
-          <p className="text-muted-foreground text-sm mb-6">
-            Our team typically responds within 24–48 hours.
+        {/* Contact CTA */}
+        <div className="mt-14 text-center p-8 rounded-2xl bg-[#071024]/80 border border-white/10">
+          <p className="text-white font-semibold mb-2 text-lg">
+            Need direct assistance?
           </p>
-          <a
+          <p className="text-slate-400 text-sm mb-6">
+            Reach out via our contact form or email and our team will assist you.
+          </p>
+          <Link
             href="/contact"
-            className="inline-flex items-center justify-center px-8 py-3 rounded-xl bg-primary text-white font-semibold hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(34,197,94,0.3)]"
+            className="inline-flex items-center justify-center px-8 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold hover:opacity-95 transition-opacity shadow-[0_0_20px_rgba(37,99,235,0.35)]"
           >
-            Contact Us
-          </a>
+            Go to Contact Page
+          </Link>
         </div>
       </div>
     </div>

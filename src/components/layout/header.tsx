@@ -4,11 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { PLAY_STORE_URL } from "@/lib/constants";
 
 const navLinks = [
-  { href: "/#features", label: "Features" },
+  { href: "/#levorun", label: "LevoRun" },
+  { href: "/#task-reminders", label: "Reminders" },
+  { href: "/#products", label: "Products" },
+  { href: "/features", label: "Features" },
   { href: "/about", label: "About" },
   { href: "/support", label: "Support" },
   { href: "/contact", label: "Contact" },
@@ -18,74 +22,105 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-[#03030A]/80 backdrop-blur-md border-b border-white/5">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="relative w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center border border-white/10 shadow-[0_0_15px_rgba(34,197,94,0.25)]">
-             <Image 
-                src="/logo.png" 
-                alt="Real Leveling Logo" 
-                fill 
-                className="object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                  (e.target as HTMLImageElement).parentElement!.innerHTML = '<span class="font-bold text-primary-foreground text-sm font-heading">RL</span>';
-                }}
-             />
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#02040A]/80 backdrop-blur-xl border-b border-cyan-500/15">
+      <div className="container mx-auto px-4 sm:px-6 h-16 md:h-[72px] flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
+          <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-black border border-cyan-400/30 shadow-[0_0_20px_rgba(37,99,235,0.35)] group-hover:border-cyan-400/60 transition-colors">
+            <Image
+              src="/logo.png"
+              alt="Real Leveling Labs Logo"
+              fill
+              sizes="44px"
+              className="object-contain"
+              priority
+            />
           </div>
-          <div className="hidden sm:flex flex-col">
-            <span className="font-heading font-bold text-xl tracking-tight text-white leading-none">REAL LEVELING</span>
-            <span className="text-[10px] uppercase tracking-widest text-primary font-medium mt-0.5">THE GAME OF REAL LIFE</span>
+          <div className="flex flex-col">
+            <span className="font-heading font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+              REAL LEVELING
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.26em] text-cyan-400 font-semibold mt-1 leading-none">
+              LABS
+            </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300"
+        >
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-white transition-colors">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="hover:text-cyan-300 transition-colors"
+            >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden md:block">
-          <Button size="sm" asChild className="shadow-[0_0_15px_rgba(34,197,94,0.3)]">
-            <Link href="#waitlist">Join Waitlist</Link>
+        <div className="hidden lg:flex items-center gap-3">
+          <Button
+            size="sm"
+            asChild
+            className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white border-0 shadow-[0_0_20px_rgba(37,99,235,0.45)] font-semibold px-4"
+          >
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+              Get LevoRun <ArrowUpRight className="w-4 h-4 ml-1" />
+            </a>
           </Button>
         </div>
 
-        {/* Mobile hamburger */}
+        {/* Mobile / Tablet hamburger */}
         <button
-          className="md:hidden p-2 text-white/70 hover:text-white transition-colors"
+          type="button"
+          className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile / Tablet menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-white/5 bg-[#03030A]/95 backdrop-blur-xl"
+            className="lg:hidden border-t border-cyan-500/15 bg-[#030712]/95 backdrop-blur-2xl overflow-hidden"
           >
-            <nav className="container mx-auto px-4 py-4 flex flex-col gap-3">
+            <nav
+              aria-label="Mobile Navigation"
+              className="container mx-auto px-4 py-5 flex flex-col gap-2"
+            >
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="text-sm font-medium text-muted-foreground hover:text-white transition-colors py-2 border-b border-white/5"
+                  className="text-sm font-medium text-slate-200 hover:text-cyan-300 transition-colors py-2.5 px-3 rounded-lg hover:bg-white/5"
                 >
                   {link.label}
                 </Link>
               ))}
-              <Button size="sm" asChild className="mt-2 w-full shadow-[0_0_15px_rgba(34,197,94,0.3)]">
-                <Link href="#waitlist" onClick={() => setMobileOpen(false)}>Join Waitlist</Link>
+              <Button
+                size="default"
+                asChild
+                className="mt-3 w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white border-0 shadow-[0_0_20px_rgba(37,99,235,0.4)] font-semibold"
+              >
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Download LevoRun on Google Play <ArrowUpRight className="w-4 h-4 ml-1" />
+                </a>
               </Button>
             </nav>
           </motion.div>

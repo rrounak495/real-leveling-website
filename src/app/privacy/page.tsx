@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import PrivacyPolicy from "../privacy-policy/page";
+import PrivacyPolicyPage from "../privacy-policy/page";
 
 export const metadata: Metadata = {
-  title: "REAL LEVELING Privacy Policy",
-  description: "Learn how REAL LEVELING collects, stores, and protects your information.",
+  title: "Privacy Policy",
+  description:
+    "Real Leveling Labs Privacy Policy covering LevoRun and REAL LEVELING.",
   alternates: {
     canonical: "https://realleveling.com/privacy",
   },
 };
 
-export default PrivacyPolicy;
+export default PrivacyPolicyPage;

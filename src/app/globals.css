@@ -3,65 +3,65 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.98 0 0); /* For light mode, though dark mode is default */
-  --foreground: oklch(0.14 0.01 270);
-  
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.14 0.01 270);
-  
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.14 0.01 270);
-  
-  --primary: oklch(0.55 0.18 150); /* Forest green */
-  --primary-foreground: oklch(0.98 0 0);
-  
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.2 0 0);
-  
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.55 0 0);
-  
-  --accent: oklch(0.96 0 0);
-  --accent-foreground: oklch(0.2 0 0);
-  
-  --destructive: oklch(0.58 0.23 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.55 0.18 150);
-  
-  --radius: 0.5rem;
+  --background: #02040a;
+  --foreground: #f8fafc;
+
+  --card: #071024;
+  --card-foreground: #f8fafc;
+
+  --popover: #071024;
+  --popover-foreground: #f8fafc;
+
+  --primary: #2563eb; /* Electric Blue */
+  --primary-foreground: #ffffff;
+
+  --secondary: #0b1736; /* Deep Navy */
+  --secondary-foreground: #f8fafc;
+
+  --muted: #0d1a3a;
+  --muted-foreground: #94a3b8;
+
+  --accent: #06b6d4; /* Cyan */
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(56, 189, 248, 0.14);
+  --input: rgba(56, 189, 248, 0.16);
+  --ring: #22d3ee;
+
+  --radius: 0.75rem;
 }
 
 .dark {
-  --background: oklch(0.15 0.03 265); /* #03030A approximately */
-  --foreground: oklch(0.98 0 0);
-  
-  --card: oklch(0.18 0.04 265);
-  --card-foreground: oklch(0.98 0 0);
-  
-  --popover: oklch(0.18 0.04 265);
-  --popover-foreground: oklch(0.98 0 0);
-  
-  --primary: oklch(0.55 0.18 150); /* Forest green */
-  --primary-foreground: oklch(0.98 0 0);
-  
-  --secondary: oklch(0.23 0.04 155);
-  --secondary-foreground: oklch(0.98 0 0);
-  
-  --muted: oklch(0.23 0.04 155);
-  --muted-foreground: oklch(0.65 0 0);
-  
-  --accent: oklch(0.23 0.04 155);
-  --accent-foreground: oklch(0.98 0 0);
-  
-  --destructive: oklch(0.39 0.12 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  
-  --border: oklch(0.23 0.04 265);
-  --input: oklch(0.23 0.04 265);
-  --ring: oklch(0.55 0.18 150);
+  --background: #02040a;
+  --foreground: #f8fafc;
+
+  --card: #071024;
+  --card-foreground: #f8fafc;
+
+  --popover: #071024;
+  --popover-foreground: #f8fafc;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+
+  --secondary: #0b1736;
+  --secondary-foreground: #f8fafc;
+
+  --muted: #0d1a3a;
+  --muted-foreground: #94a3b8;
+
+  --accent: #06b6d4;
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(56, 189, 248, 0.14);
+  --input: rgba(56, 189, 248, 0.16);
+  --ring: #22d3ee;
 }
 
 @theme inline {
@@ -84,10 +84,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  
+
   --font-sans: var(--font-inter);
   --font-heading: var(--font-outfit);
-  
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -100,6 +100,12 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }
 

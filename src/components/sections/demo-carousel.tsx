@@ -72,13 +72,13 @@ export function DemoCarousel({ slides }: DemoCarouselProps) {
                     y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
                     opacity: { duration: 0.6 }
                   }}
-                  className={`relative w-full aspect-[9/19] rounded-[3rem] border-[8px] border-zinc-900 bg-black group
-                    ${isActive ? 'shadow-[0_40px_80px_-20px_rgba(0,0,0,1),0_0_40px_rgba(59,130,246,0.3)] z-20' : 'shadow-2xl z-10'}
+                  className={`relative w-full aspect-[9/19] rounded-[3rem] border-[8px] border-[#0E1B3A] bg-black group
+                    ${isActive ? 'shadow-[0_40px_80px_-20px_rgba(0,0,0,1),0_0_40px_rgba(37,99,235,0.35)] z-20' : 'shadow-2xl z-10'}
                   `}
                 >
                   {/* Glowing aura for active phone */}
                   {isActive && (
-                    <div className="absolute inset-0 bg-gradient-to-tr from-primary/40 to-purple-500/40 blur-3xl -z-10 rounded-full opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/35 to-cyan-500/35 blur-3xl -z-10 rounded-full opacity-60" />
                   )}
                   
                   {/* Inner bezel */}
