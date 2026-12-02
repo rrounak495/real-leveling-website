@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Lightbulb, Target, TrendingUp, ArrowUpRight } from "lucide-react";
+import { FaApple, FaGooglePlay } from "react-icons/fa6";
 import { PLAY_STORE_URL, PRIVACY_EMAIL, SUPPORT_EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "About Real Leveling Labs",
   description:
-    "Real Leveling Labs is a technology and product innovation company creating meaningful digital products for fitness, productivity, and everyday progress.",
+    "Real Leveling Labs is a technology and product innovation company behind REAL LEVELING — turning everyday fitness, habits, and personal growth into an RPG progression experience.",
   alternates: { canonical: "https://realleveling.com/about" },
 };
 
@@ -16,19 +17,19 @@ const principles = [
     icon: Lightbulb,
     title: "Innovation",
     description:
-      "We explore modern mobile technologies and thoughtful product design to solve real everyday problems.",
+      "We explore modern mobile technologies, AI coaching, and interactive RPG design to craft meaningful digital experiences.",
   },
   {
     icon: Target,
     title: "Purpose",
     description:
-      "Every product we ship is built with clear intent — helping people build better habits, stay organized, and achieve more.",
+      "Every feature in REAL LEVELING is built with clear intent — helping people build lasting habits, stay disciplined, and achieve more.",
   },
   {
     icon: TrendingUp,
     title: "Progress",
     description:
-      "We continuously refine and improve our digital products so users experience steady, measurable progress every day.",
+      "We continuously build, refine, and improve digital products that turn daily consistency into visible, rewarding progress.",
   },
 ];
 
@@ -44,7 +45,7 @@ export default function AboutPage() {
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/25 bg-blue-600/10 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-6">
-            Our Company
+            Real Leveling Labs
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight text-white mb-6">
             About{" "}
@@ -53,8 +54,8 @@ export default function AboutPage() {
             </span>
           </h1>
           <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto text-balance">
-            Building technology that moves you forward through practical,
-            engaging, and user-focused digital products.
+            The technology and product innovation company behind the REAL
+            LEVELING mobile application.
           </p>
         </div>
 
@@ -123,61 +124,57 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* Genuine Product Lineup */}
-          <section className="bg-[#071024]/80 border border-white/10 rounded-3xl p-8 md:p-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white font-heading mb-6">
-              Products &amp; Current Availability
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-6 rounded-2xl bg-[#02040A] border border-cyan-400/30">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xl font-bold text-white font-heading">
-                    LevoRun
-                  </h3>
-                  <span className="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-[11px] font-bold uppercase text-cyan-300">
-                    LIVE • Android
-                  </span>
+          {/* Flagship Product Card — REAL LEVELING */}
+          <section className="bg-gradient-to-b from-[#0A1633]/95 to-[#040916] border border-cyan-400/30 rounded-3xl p-8 md:p-10">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex items-start gap-5">
+                <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-white border border-cyan-400/40 shrink-0">
+                  <Image
+                    src="/images/real-leveling/app-icon.png"
+                    alt="REAL LEVELING App Icon"
+                    fill
+                    sizes="64px"
+                    className="object-contain"
+                  />
                 </div>
-                <p className="text-sm text-slate-400 leading-relaxed mb-4">
-                  Track daily steps, walking, running, distance, time, calorie
-                  targets, XP &amp; levels, and stay organized with date-based
-                  task reminders and alarms.
-                </p>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                    <h2 className="text-2xl font-bold text-white font-heading">
+                      REAL LEVELING
+                    </h2>
+                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-[11px] font-bold uppercase text-cyan-300">
+                      Available Now on Google Play
+                    </span>
+                  </div>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                    Turn your daily goals, fitness, habits, and personal growth
+                    into an immersive RPG progression experience. Complete
+                    real-life quests, earn XP, develop your attributes, unlock
+                    achievements, and rise through the ranks.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3 shrink-0">
                 <a
                   href={PLAY_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-sm hover:opacity-95 transition-opacity shadow-[0_0_24px_rgba(37,99,235,0.4)]"
                 >
-                  Download on Google Play <ArrowUpRight className="w-4 h-4" />
+                  <FaGooglePlay className="w-4 h-4" />
+                  <span>DOWNLOAD REAL LEVELING</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </a>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-[#02040A] border border-white/10">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xl font-bold text-white font-heading">
-                    REAL LEVELING
-                  </h3>
-                  <span className="px-2.5 py-1 rounded-full bg-blue-600/15 border border-blue-400/35 text-[11px] font-bold uppercase text-blue-300">
-                    Closed Testing
-                  </span>
+                <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300">
+                  <FaApple className="w-3.5 h-3.5" />
+                  <span>Coming Soon on the App Store</span>
                 </div>
-                <p className="text-sm text-slate-400 leading-relaxed mb-4">
-                  Our gamified self-improvement RPG application currently in
-                  Google Play Closed Testing with missions, rank leaderboards,
-                  achievements, and social progression.
-                </p>
-                <Link
-                  href="/#waitlist"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 hover:text-cyan-300 transition-colors"
-                >
-                  Join Early Access Waitlist →
-                </Link>
               </div>
             </div>
           </section>
 
-          {/* Founders / Operations */}
+          {/* Leadership & Operations */}
           <section className="bg-[#071024]/80 border border-white/10 rounded-3xl p-8 md:p-10">
             <h2 className="text-2xl sm:text-3xl font-bold text-white font-heading mb-4">
               Leadership &amp; Operations
@@ -228,7 +225,7 @@ export default function AboutPage() {
           {/* CTA */}
           <section className="text-center py-6">
             <p className="text-slate-400 mb-6 text-lg">
-              Have questions or want to connect with our team?
+              Have questions or want to connect with Real Leveling Labs?
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

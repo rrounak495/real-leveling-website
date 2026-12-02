@@ -19,28 +19,28 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL("https://realleveling.com"),
   title: {
-    default: "Real Leveling Labs | Building Technology That Moves You Forward",
-    template: "%s | Real Leveling Labs",
+    default: "REAL LEVELING | Real Leveling Labs — Level Up Your Real Life",
+    template: "%s | REAL LEVELING — Real Leveling Labs",
   },
   description:
-    "Real Leveling Labs builds innovative digital products for everyday fitness, productivity, and personal progress — featuring LevoRun on Google Play.",
+    "REAL LEVELING by Real Leveling Labs turns your daily goals, fitness, habits, and personal growth into an immersive RPG progression experience. Available now on Google Play.",
   keywords: [
-    "Real Leveling Labs",
     "REAL LEVELING",
-    "LevoRun",
-    "step tracker",
-    "running app",
-    "task reminder app",
-    "fitness progression",
-    "gamified self-improvement",
-    "Android fitness app",
+    "Real Leveling Labs",
+    "gamified fitness app",
+    "self improvement RPG",
+    "habit tracker RPG",
+    "daily quests",
+    "XP progression",
+    "smart alarms and task reminders",
+    "Android fitness RPG",
   ],
   openGraph: {
-    title: "Real Leveling Labs | Building Technology That Moves You Forward",
+    title: "REAL LEVELING | Level Up Your Real Life",
     description:
-      "Real Leveling Labs builds innovative digital products for everyday fitness, productivity, and personal progress — featuring LevoRun on Google Play.",
+      "Turn your daily goals, fitness, habits, and personal growth into an immersive RPG progression experience. Available now on Google Play.",
     url: "https://realleveling.com",
-    siteName: "Real Leveling Labs",
+    siteName: "REAL LEVELING — Real Leveling Labs",
     images: [
       {
         url: "https://realleveling.com/logo.png",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Real Leveling Labs | Building Technology That Moves You Forward",
+    title: "REAL LEVELING | Level Up Your Real Life",
     description:
-      "Real Leveling Labs builds innovative digital products for everyday fitness, productivity, and personal progress — featuring LevoRun on Google Play.",
+      "Turn your daily goals, fitness, habits, and personal growth into an immersive RPG progression experience. Available now on Google Play.",
     images: ["https://realleveling.com/logo.png"],
   },
   alternates: {

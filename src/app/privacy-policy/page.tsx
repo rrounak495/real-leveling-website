@@ -4,7 +4,7 @@ import { PRIVACY_EMAIL, SUPPORT_EMAIL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Real Leveling Labs Privacy Policy covering LevoRun and REAL LEVELING — data practices, permissions, on-device storage, Supabase, and Google AdMob disclosures.",
+    "Privacy Policy for REAL LEVELING by Real Leveling Labs — data collection, permissions, Supabase authentication, AI Coach, Sentry, and Google AdMob disclosures.",
   alternates: { canonical: "https://realleveling.com/privacy-policy" },
 };
 
@@ -17,27 +17,29 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-slate-400 mb-12 text-sm">
-            Effective Date: December 1, 2026
+            Effective Date: December 2, 2026
             <br />
-            Last Updated: December 1, 2026
+            Last Updated: December 2, 2026
             <br />
-            Version: 4.1
+            Version: 4.2
           </p>
 
           <div className="space-y-10 text-slate-300 leading-relaxed">
             <p>
-              Welcome to <strong className="text-white">Real Leveling Labs</strong>{" "}
-              (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), operated
-              by founders <strong className="text-white">Rounak Indal Rathod</strong>{" "}
-              and <strong className="text-white">Sagar Jha</strong>, based in CBD
+              Welcome to <strong className="text-white">REAL LEVELING</strong>,
+              developed and operated by{" "}
+              <strong className="text-white">Real Leveling Labs</strong>{" "}
+              (founders <strong className="text-white">Rounak Indal Rathod</strong>{" "}
+              and <strong className="text-white">Sagar Jha</strong>), based in CBD
               Belapur, Maharashtra, India.
             </p>
             <p>
-              This Privacy Policy explains how we collect, process, store, and
-              protect information across our mobile applications (
-              <strong className="text-white">LevoRun</strong> and{" "}
-              <strong className="text-white">REAL LEVELING</strong>,
-              collectively the &ldquo;Apps&rdquo;) and our official website at{" "}
+              This Privacy Policy explains how we collect, use, store, and
+              protect your information when you use the{" "}
+              <strong className="text-white">REAL LEVELING</strong> mobile
+              application (package{" "}
+              <code className="text-cyan-300">com.realleveling.app</code>) and
+              our official website at{" "}
               <a
                 href="https://realleveling.com"
                 className="text-cyan-400 hover:underline"
@@ -47,7 +49,8 @@ export default function PrivacyPolicyPage() {
               (collectively, the &ldquo;Services&rdquo;).
             </p>
             <p>
-              If you have any questions or concerns, please contact us at{" "}
+              If you have any questions or privacy requests, please contact us
+              at{" "}
               <a
                 href={`mailto:${PRIVACY_EMAIL}`}
                 className="text-cyan-400 hover:underline font-semibold"
@@ -67,89 +70,98 @@ export default function PrivacyPolicyPage() {
             {/* Section 1 */}
             <section>
               <h2 className="text-2xl text-white font-bold font-heading mb-4">
-                1. Information Collected Across Our Services
+                1. Information We Collect
               </h2>
 
               <h3 className="text-lg text-white font-semibold mb-2">
-                1.1 Account Information (REAL LEVELING)
+                1.1 Account &amp; Authentication Information
               </h3>
               <ul className="list-disc list-inside space-y-1 text-slate-300 mb-4">
                 <li>
                   <strong className="text-white">Email &amp; Password:</strong>{" "}
-                  If you register directly in REAL LEVELING, we collect your
-                  email address and a securely hashed password via Supabase Auth.
+                  When registering directly, we collect your email address and a
+                  securely hashed password managed through Supabase Auth.
                 </li>
                 <li>
                   <strong className="text-white">Google Sign-In:</strong> If you
                   choose &ldquo;Continue with Google,&rdquo; we receive your
-                  name, email address, and profile picture URL from Google&apos;s
-                  authentication service.
-                </li>
-                <li>
-                  <strong className="text-white">LevoRun No-Account Mode:</strong>{" "}
-                  LevoRun stores step counts, runs, tasks, and reminders locally
-                  on your device and does not require account registration.
+                  name, email address, and profile image URL from Google OAuth.
                 </li>
               </ul>
 
               <h3 className="text-lg text-white font-semibold mb-2">
-                1.2 Profile, Fitness &amp; Activity Information
+                1.2 Profile, Progression &amp; Activity Information
               </h3>
               <ul className="list-disc list-inside space-y-1 text-slate-300 mb-4">
                 <li>
-                  <strong className="text-white">LevoRun Activity &amp; Sensors:</strong>{" "}
-                  With your permission, LevoRun accesses your device&apos;s
-                  physical activity / pedometer sensor (step counter) and
-                  foreground location (GPS) solely during active outdoor walks or
-                  runs to compute distance, pace, route maps, and estimated
-                  calories. These records remain stored locally on your device.
+                  <strong className="text-white">Profile Data:</strong>{" "}
+                  Username, display name, avatar selection, bio, fitness goals,
+                  training preferences, and optional body metrics used solely to
+                  personalize quests.
                 </li>
                 <li>
-                  <strong className="text-white">LevoRun Tasks &amp; Reminders:</strong>{" "}
-                  Task titles, scheduled dates, and notification/alarm reminder
-                  preferences are stored locally on your device using Android
-                  storage and notification/alarm schedulers.
+                  <strong className="text-white">RPG Progression &amp; Quests:</strong>{" "}
+                  Levels, XP, Hunter rank tiers, Coins, Gems, streaks,
+                  achievements, inventory items, Quest Board tasks, notes, and
+                  completed missions.
                 </li>
                 <li>
-                  <strong className="text-white">REAL LEVELING Profiles &amp; Progression:</strong>{" "}
-                  Username, display name, bio, fitness preferences, optional
-                  self-reported body metrics (weight/goal weight), XP, levels,
-                  achievements, streaks, and social activity (posts, comments,
-                  reactions, friend connections).
+                  <strong className="text-white">Activity &amp; Sensor Data:</strong>{" "}
+                  With your permission (<code className="text-cyan-300">ACTIVITY_RECOGNITION</code>),
+                  the App accesses on-device motion/step sensors to support
+                  fitness quest tracking.
+                </li>
+                <li>
+                  <strong className="text-white">Social Features:</strong>{" "}
+                  Leaderboard standings (Global &amp; Friends), friend lists,
+                  feed posts, comments, reactions, and block/report records.
                 </li>
               </ul>
 
               <h3 className="text-lg text-white font-semibold mb-2">
-                1.3 Photos &amp; Media You Upload (REAL LEVELING)
+                1.3 Photos You Upload
               </h3>
               <ul className="list-disc list-inside space-y-1 text-slate-300 mb-4">
                 <li>
-                  Profile avatar photos and social feed photos chosen explicitly
-                  by you from your camera or gallery. Camera/gallery access is
-                  requested only when you choose to attach an image.
+                  Custom profile avatar images and social feed photos selected
+                  explicitly by you via the device photo picker. Access to
+                  photos is requested only when you choose to upload an image.
                 </li>
               </ul>
 
               <h3 className="text-lg text-white font-semibold mb-2">
-                1.4 Push Notifications
+                1.4 Notifications &amp; Smart Alarms
               </h3>
               <ul className="list-disc list-inside space-y-1 text-slate-300 mb-4">
                 <li>
-                  REAL LEVELING uses a device push notification token (via Expo
-                  Notifications) for mission and social alerts. LevoRun uses
-                  local Android notifications and alarm reminders scheduled on
-                  your device.
+                  Push notification tokens (via Expo Notifications) and local
+                  notification/alarm schedules (<code className="text-cyan-300">POST_NOTIFICATIONS</code>,{" "}
+                  <code className="text-cyan-300">SET_ALARM</code>,{" "}
+                  <code className="text-cyan-300">RECEIVE_BOOT_COMPLETED</code>)
+                  so task reminders and smart alarms work reliably.
                 </li>
               </ul>
 
               <h3 className="text-lg text-white font-semibold mb-2">
-                1.5 Advertising Data (Google AdMob)
+                1.5 AI Coach Interactions
+              </h3>
+              <ul className="list-disc list-inside space-y-1 text-slate-300 mb-4">
+                <li>
+                  Prompts and goal queries you enter into the REAL LEVELING
+                  Coach are processed via Supabase Edge Functions and Google
+                  Gemini to generate personalized guidance. Do not submit
+                  sensitive medical or financial details to the Coach.
+                </li>
+              </ul>
+
+              <h3 className="text-lg text-white font-semibold mb-2">
+                1.6 Advertising Data (Google AdMob)
               </h3>
               <p className="text-slate-300 mb-2">
-                Our Android app integrates{" "}
-                <strong className="text-white">Google AdMob</strong> to display
-                advertisements. AdMob may process the following data to serve,
-                personalize (where consented), and measure ads:
+                REAL LEVELING integrates{" "}
+                <strong className="text-white">Google AdMob</strong> (Publisher
+                ID <strong className="text-white">pub-8333931204234127</strong>)
+                via the Google Mobile Ads SDK. AdMob may process:
               </p>
               <ul className="list-disc list-inside space-y-1 text-slate-300 mb-4">
                 <li>
@@ -157,33 +169,23 @@ export default function PrivacyPolicyPage() {
                   Your device&apos;s resettable advertising identifier.
                 </li>
                 <li>
-                  <strong className="text-white">IP Address:</strong> Used for
-                  approximate region estimation and ad fraud prevention.
+                  <strong className="text-white">IP Address &amp; Approximate Region:</strong>{" "}
+                  Used for regional ad delivery and fraud prevention.
                 </li>
                 <li>
-                  <strong className="text-white">Device &amp; Ad Interaction Data:</strong>{" "}
+                  <strong className="text-white">Device &amp; Ad Events:</strong>{" "}
                   Device model, OS version, app version, ad impressions, and
-                  taps.
+                  interactions.
                 </li>
               </ul>
               <p className="text-slate-300 mb-2">
-                Where required by law (e.g., EEA, UK, Switzerland), we integrate
-                the{" "}
-                <strong className="text-white">
-                  Google User Messaging Platform (UMP) consent SDK
-                </strong>{" "}
-                to request ad consent before serving personalized ads. Users who
-                decline receive non-personalized ads. You can reset or limit
-                personalized ads anytime in Android{" "}
+                Where required by regional privacy laws, consent preferences are
+                collected prior to serving personalized ads. You can reset or
+                opt out of personalized ads anytime in Android{" "}
                 <strong className="text-white">
                   Settings → Privacy → Ads
                 </strong>
-                .
-              </p>
-              <p className="text-slate-300">
-                AdMob Publisher ID:{" "}
-                <strong className="text-white">pub-8333931204234127</strong>.
-                Google Privacy Policy:{" "}
+                . Google&apos;s Privacy Policy:{" "}
                 <a
                   href="https://policies.google.com/privacy"
                   target="_blank"
@@ -196,12 +198,24 @@ export default function PrivacyPolicyPage() {
               </p>
 
               <h3 className="text-lg text-white font-semibold mb-2 mt-4">
-                1.6 Support Communications
+                1.7 Diagnostics &amp; Crash Reporting
+              </h3>
+              <ul className="list-disc list-inside space-y-1 text-slate-300 mb-4">
+                <li>
+                  REAL LEVELING uses <strong className="text-white">Sentry</strong>{" "}
+                  (<code className="text-cyan-300">@sentry/react-native</code>)
+                  to capture crash logs and diagnostic stack traces to keep the
+                  app stable and fix bugs.
+                </li>
+              </ul>
+
+              <h3 className="text-lg text-white font-semibold mb-2">
+                1.8 Support Communications
               </h3>
               <ul className="list-disc list-inside space-y-1 text-slate-300">
                 <li>
-                  Information you voluntarily provide when contacting support
-                  via email, WhatsApp, or our website contact form.
+                  Support tickets created inside the App and messages sent via
+                  email, WhatsApp, or our website contact form.
                 </li>
               </ul>
             </section>
@@ -213,19 +227,23 @@ export default function PrivacyPolicyPage() {
               </h2>
               <ul className="list-disc list-inside space-y-1 text-slate-300">
                 <li>
-                  Deliver step tracking, GPS run tracking, XP/level progression,
-                  and scheduled task reminders/alarms.
+                  Authenticate accounts, sync RPG progression, and save Quest
+                  Board tasks.
                 </li>
                 <li>
-                  Authenticate accounts and synchronize cloud profiles in REAL
-                  LEVELING.
+                  Operate leaderboards, streaks, achievements, and community
+                  features.
                 </li>
                 <li>
-                  Serve advertisements responsibly via Google AdMob.
+                  Power AI Coach responses and deliver task notifications/smart
+                  alarms.
                 </li>
                 <li>
-                  Respond to user support inquiries, investigate bug reports,
-                  and prevent abuse or cheating.
+                  Display ads via Google AdMob and monitor app stability via
+                  Sentry.
+                </li>
+                <li>
+                  Respond to support requests and enforce fair play rules.
                 </li>
               </ul>
             </section>
@@ -238,29 +256,29 @@ export default function PrivacyPolicyPage() {
               <div className="space-y-4">
                 {[
                   {
-                    name: "Google AdMob & UMP SDK",
-                    role: "In-app advertising and regional consent management.",
-                    url: "https://policies.google.com/privacy",
-                  },
-                  {
                     name: "Supabase",
-                    role: "Database, authentication, storage, and Edge Functions for REAL LEVELING.",
+                    role: "PostgreSQL database, authentication, storage buckets, and Edge Functions.",
                     url: "https://supabase.com/privacy",
                   },
                   {
-                    name: "Google Sign-In",
-                    role: "OAuth authentication for REAL LEVELING.",
+                    name: "Google AdMob",
+                    role: "In-app advertising SDK (pub-8333931204234127).",
+                    url: "https://policies.google.com/privacy",
+                  },
+                  {
+                    name: "Google Sign-In & Gemini API",
+                    role: "OAuth authentication and AI Coach language model processing.",
                     url: "https://policies.google.com/privacy",
                   },
                   {
                     name: "Expo Push Notifications",
-                    role: "Push notification delivery for REAL LEVELING.",
+                    role: "Push notification delivery infrastructure.",
                     url: "https://expo.dev/privacy",
                   },
                   {
-                    name: "OpenStreetMap / Map Tile Providers",
-                    role: "Map rendering during active GPS runs in LevoRun.",
-                    url: "https://wiki.osmfoundation.org/wiki/Privacy_Policy",
+                    name: "Sentry",
+                    role: "Application crash reporting and error diagnostics.",
+                    url: "https://sentry.io/privacy/",
                   },
                 ].map((svc) => (
                   <div
@@ -281,9 +299,9 @@ export default function PrivacyPolicyPage() {
                 ))}
               </div>
               <p className="mt-4 text-slate-300">
-                We do not directly sell your personal information. Third-party
-                advertising partners such as Google AdMob process identifiers
-                solely in accordance with their privacy policies and user
+                We do not sell your personal information directly to data
+                brokers. Advertising partners such as Google AdMob process ad
+                identifiers strictly according to their privacy terms and your
                 consent choices.
               </p>
             </section>
@@ -294,16 +312,17 @@ export default function PrivacyPolicyPage() {
                 4. Data Storage, Security &amp; Retention
               </h2>
               <p className="text-slate-300">
-                In LevoRun, workout, step, and task reminder records are stored
-                locally on your device&apos;s protected app storage (Room &amp;
-                DataStore). In REAL LEVELING, cloud account records are hosted
-                on Supabase PostgreSQL protected by Row-Level Security (RLS)
-                policies and TLS encryption in transit.
+                User accounts, progression metrics, and uploaded media are
+                hosted in Supabase infrastructure secured by Row-Level Security
+                (RLS) policies and HTTPS/TLS encryption in transit. Passwords
+                are never stored in plaintext. Local task/alarm schedules and
+                preferences are stored securely on-device via AsyncStorage /
+                MMKV / SecureStore.
               </p>
               <p className="text-slate-300 mt-3">
-                We retain account data for as long as your account remains
-                active. Local LevoRun data remains on your device until you
-                clear app storage or uninstall the app.
+                We retain account information while your account remains active
+                and permanently purge active database and storage records upon
+                account deletion.
               </p>
             </section>
 
@@ -313,12 +332,12 @@ export default function PrivacyPolicyPage() {
                 5. User Rights &amp; Account Deletion
               </h2>
               <p className="text-slate-300">
-                You may delete your REAL LEVELING account anytime inside the app
-                under{" "}
+                You may access or update profile fields in-app, and permanently
+                delete your account anytime under{" "}
                 <strong className="text-white">
-                  Settings → Delete Account
+                  Profile → Settings → Danger Zone → Delete Account
                 </strong>{" "}
-                or request deletion via{" "}
+                or by emailing{" "}
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
                   className="text-cyan-400 hover:underline"
@@ -334,14 +353,6 @@ export default function PrivacyPolicyPage() {
                 </a>
                 .
               </p>
-              <p className="text-slate-300 mt-3">
-                For LevoRun, you can clear all local app data anytime via
-                Android{" "}
-                <strong className="text-white">
-                  Settings → Apps → LevoRun → Storage → Clear Data
-                </strong>{" "}
-                or by uninstalling the app.
-              </p>
             </section>
 
             {/* Section 6 */}
@@ -350,17 +361,17 @@ export default function PrivacyPolicyPage() {
                 6. Children&apos;s Privacy
               </h2>
               <p className="text-slate-300">
-                Our Services are intended for general audiences aged 13 and
-                above. We do not knowingly collect personal data from children
-                under 13. If you believe a child under 13 has provided personal
-                information, please contact{" "}
+                REAL LEVELING is intended for users aged 13 and above. We do not
+                knowingly collect personal information from children under 13.
+                If you believe a child under 13 has provided personal data,
+                please contact{" "}
                 <a
                   href={`mailto:${PRIVACY_EMAIL}`}
                   className="text-cyan-400 hover:underline"
                 >
                   {PRIVACY_EMAIL}
                 </a>{" "}
-                so we can remove it.
+                for prompt removal.
               </p>
             </section>
 
@@ -370,9 +381,9 @@ export default function PrivacyPolicyPage() {
                 7. Changes to This Policy
               </h2>
               <p className="text-slate-300">
-                We may update this Privacy Policy as our apps evolve. Material
-                updates will revise the &ldquo;Last Updated&rdquo; date above and
-                be communicated via the website or inside our apps.
+                We may update this Privacy Policy periodically. Material updates
+                will update the &ldquo;Last Updated&rdquo; date above and be
+                communicated via the website or inside the App.
               </p>
             </section>
 

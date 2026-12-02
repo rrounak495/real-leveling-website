@@ -9,9 +9,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { PLAY_STORE_URL } from "@/lib/constants";
 
 const navLinks = [
-  { href: "/#levorun", label: "LevoRun" },
-  { href: "/#task-reminders", label: "Reminders" },
-  { href: "/#products", label: "Products" },
+  { href: "/#showcase", label: "App Showcase" },
+  { href: "/#quests", label: "Quests & Ranks" },
+  { href: "/#reminders", label: "Smart Alarms" },
   { href: "/features", label: "Features" },
   { href: "/about", label: "About" },
   { href: "/support", label: "Support" },
@@ -22,13 +22,13 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-[#02040A]/80 backdrop-blur-xl border-b border-cyan-500/15">
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#02040A]/85 backdrop-blur-xl border-b border-cyan-500/15">
       <div className="container mx-auto px-4 sm:px-6 h-16 md:h-[72px] flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 group shrink-0">
           <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-black border border-cyan-400/30 shadow-[0_0_20px_rgba(37,99,235,0.35)] group-hover:border-cyan-400/60 transition-colors">
             <Image
               src="/logo.png"
-              alt="Real Leveling Labs Logo"
+              alt="Real Leveling Labs Official Logo"
               fill
               sizes="44px"
               className="object-contain"
@@ -48,7 +48,7 @@ export function Header() {
         {/* Desktop Nav */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300"
+          className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300"
         >
           {navLinks.map((link) => (
             <Link
@@ -65,10 +65,10 @@ export function Header() {
           <Button
             size="sm"
             asChild
-            className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white border-0 shadow-[0_0_20px_rgba(37,99,235,0.45)] font-semibold px-4"
+            className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white border-0 shadow-[0_0_20px_rgba(37,99,235,0.45)] font-bold px-4"
           >
             <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-              Get LevoRun <ArrowUpRight className="w-4 h-4 ml-1" />
+              DOWNLOAD REAL LEVELING <ArrowUpRight className="w-4 h-4 ml-1" />
             </a>
           </Button>
         </div>
@@ -111,7 +111,7 @@ export function Header() {
               <Button
                 size="default"
                 asChild
-                className="mt-3 w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white border-0 shadow-[0_0_20px_rgba(37,99,235,0.4)] font-semibold"
+                className="mt-3 w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white border-0 shadow-[0_0_20px_rgba(37,99,235,0.4)] font-bold"
               >
                 <a
                   href={PLAY_STORE_URL}
@@ -119,7 +119,7 @@ export function Header() {
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
                 >
-                  Download LevoRun on Google Play <ArrowUpRight className="w-4 h-4 ml-1" />
+                  DOWNLOAD REAL LEVELING <ArrowUpRight className="w-4 h-4 ml-1" />
                 </a>
               </Button>
             </nav>

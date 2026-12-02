@@ -3,8 +3,7 @@ import PrivacyPolicyPage from "../privacy-policy/page";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description:
-    "Real Leveling Labs Privacy Policy covering LevoRun and REAL LEVELING.",
+  description: "Privacy Policy for REAL LEVELING by Real Leveling Labs.",
   alternates: {
     canonical: "https://realleveling.com/privacy",
   },

@@ -16,7 +16,7 @@ export default function NotFound() {
       </h1>
       <p className="text-lg text-slate-300 mb-8 max-w-md">
         The page you requested could not be found. Return to Real Leveling Labs
-        to explore LevoRun and our products.
+        to explore REAL LEVELING and our official Google Play release.
       </p>
       <Link
         href="/"

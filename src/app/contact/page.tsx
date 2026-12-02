@@ -76,8 +76,8 @@ export default function ContactPage() {
             Contact Real Leveling Labs
           </h1>
           <p className="text-lg text-slate-300 mb-6">
-            Reach our support and developer team for LevoRun, REAL LEVELING,
-            privacy inquiries, or partnerships.
+            Reach our support and developer team for REAL LEVELING, privacy
+            inquiries, or partnerships.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 mb-6">
@@ -180,7 +180,7 @@ export default function ContactPage() {
                 Subject
               </label>
               <Input
-                placeholder="LevoRun / Support / Inquiry"
+                placeholder="REAL LEVELING / Support / Inquiry"
                 {...register("subject")}
                 className={cn(
                   "bg-[#02040A] border-white/15 text-white",

@@ -7,34 +7,34 @@ import { PLAY_STORE_URL, SUPPORT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Support & Help",
   description:
-    "Get help with LevoRun and REAL LEVELING from Real Leveling Labs. View FAQs, account deletion steps, and verified support contact channels.",
+    "Get help with REAL LEVELING by Real Leveling Labs. View FAQs, Quest Board & alarm tips, account deletion instructions, and verified support contact channels.",
   alternates: { canonical: "https://realleveling.com/support" },
 };
 
 const faqs = [
   {
-    q: "Where can I download LevoRun?",
-    a: "LevoRun is live on Google Play for Android devices. You can download it directly from our official Play Store listing at play.google.com/store/apps/details?id=com.realleveling.app. iOS availability is coming soon on the App Store.",
+    q: "Where can I download REAL LEVELING?",
+    a: "REAL LEVELING is live on Google Play for Android devices at play.google.com/store/apps/details?id=com.realleveling.app. iOS availability is coming soon on the App Store.",
   },
   {
-    q: "How does the Task Reminder System in LevoRun work?",
-    a: "Create a task inside LevoRun, select your target calendar date, choose notification or alarm reminder preferences, and receive timely alerts so you never forget important activities.",
+    q: "How do Smart Alarms and Task Reminders work?",
+    a: "Open the Tasks tab (Quest Board), create a task with your notes, pick your schedule (Once, Weekdays, or Daily), and set a reminder time or smart alarm so you get alerted on time and earn XP upon completion.",
   },
   {
-    q: "How do I join REAL LEVELING closed testing on Google Play?",
-    a: "Submit your details in the Early Access waitlist form on our homepage, and we will reach out when testing slots are available.",
+    q: "How do XP, Levels, and Hunter Ranks work?",
+    a: "Completing daily missions (Fitness, Hydration, Deep Work, Mindfulness) and Quest Board tasks earns XP. As your total XP rises, your Level increases and you climb rank tiers (such as R1 Starter, R2 Builder, and R3 Grinder) on Global and Friends leaderboards.",
   },
   {
-    q: "How do I delete my account or app data?",
-    a: "For REAL LEVELING accounts, go to Settings → Delete Account inside the app for instant deletion, or email reallevling@gmail.com from your registered email. Visit realleveling.com/delete-account for complete instructions.",
+    q: "How do I delete my account or personal data?",
+    a: "Inside the REAL LEVELING app, go to Profile → Settings → Danger Zone → Delete Account for instant deletion, or email reallevling@gmail.com from your registered email. Full instructions are on realleveling.com/delete-account.",
   },
   {
-    q: "How do I report a bug or request help?",
-    a: "Email reallevling@gmail.com with a brief description of the issue, your device model, Android version, and screenshots if available.",
+    q: "How do I report a bug or submit support feedback?",
+    a: "You can create a support ticket directly inside the app under Profile → Settings → Support, or email reallevling@gmail.com with a description of the issue, your device model, Android version, and screenshots.",
   },
   {
-    q: "Where can I review your Privacy Policy and Terms?",
-    a: "Our public Privacy Policy is always available without login at realleveling.com/privacy-policy and our Terms of Service at realleveling.com/terms.",
+    q: "Where can I review the Privacy Policy and Terms & Conditions?",
+    a: "Our public Privacy Policy is available without login at realleveling.com/privacy-policy and our Terms & Conditions at realleveling.com/terms.",
   },
 ];
 
@@ -55,8 +55,7 @@ export default function SupportPage() {
             Support &amp; Help
           </h1>
           <p className="text-lg text-slate-300">
-            Official support channels for LevoRun and REAL LEVELING by Real
-            Leveling Labs.
+            Official support channels for REAL LEVELING by Real Leveling Labs.
           </p>
         </div>
 
@@ -91,14 +90,14 @@ export default function SupportPage() {
           </div>
         </div>
 
-        {/* LevoRun Play Store card */}
+        {/* Play Store Card */}
         <div className="mb-8 p-6 rounded-2xl border border-cyan-400/30 bg-blue-600/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-bold text-white font-heading text-lg">
-              Looking for LevoRun on Android?
+              Download REAL LEVELING on Android
             </h2>
             <p className="text-sm text-slate-300 mt-1">
-              Download the latest version directly from Google Play Store.
+              Get the latest release directly from Google Play Store.
             </p>
           </div>
           <a
@@ -108,7 +107,7 @@ export default function SupportPage() {
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-bold shrink-0"
           >
             <FaGooglePlay className="w-4 h-4" />
-            Google Play
+            DOWNLOAD REAL LEVELING
           </a>
         </div>
 
@@ -119,8 +118,10 @@ export default function SupportPage() {
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed">
             Inside REAL LEVELING, go to{" "}
-            <strong className="text-white">Settings → Delete Account</strong>.
-            You can also view full deletion instructions on our{" "}
+            <strong className="text-white">
+              Profile → Settings → Danger Zone → Delete Account
+            </strong>
+            . You can also view full deletion instructions on our{" "}
             <Link
               href="/delete-account"
               className="text-cyan-300 hover:underline font-medium"
@@ -169,7 +170,8 @@ export default function SupportPage() {
             Need direct assistance?
           </p>
           <p className="text-slate-400 text-sm mb-6">
-            Reach out via our contact form or email and our team will assist you.
+            Reach out via our contact page or email and our team will assist
+            you.
           </p>
           <Link
             href="/contact"

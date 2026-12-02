@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Read the Terms & Conditions for Real Leveling Labs applications including LevoRun and REAL LEVELING.",
+  description: "Read the Terms & Conditions for using REAL LEVELING by Real Leveling Labs.",
   alternates: {
     canonical: "https://realleveling.com/terms",
   },
